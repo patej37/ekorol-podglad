@@ -182,6 +182,11 @@ function mountPage() {
       status.classList.toggle('error',error);
       status.textContent=text;
     };
+    const phone=form.elements.tel;
+    const validatePhone=()=>phone.setCustomValidity(phone.validity.patternMismatch ? phone.title : '');
+    listen(phone,'input',validatePhone);
+    listen(phone,'invalid',validatePhone);
+    listen(form,'reset',()=>phone.setCustomValidity(''));
     form.oninput=()=>message('');
     form.onsubmit=e=>{
       e.preventDefault();
@@ -189,11 +194,6 @@ function mountPage() {
       if(!f.name.value.trim()||!f.message.value.trim()){
         message(t('Uzupełnij imię i wiadomość.','Bitte Name und Nachricht ausfüllen.','Enter your name and message.'),true);
         (!f.name.value.trim()?f.name:f.message).focus();
-        return;
-      }
-      if(!f.tel.value.trim()&&!f.email.value.trim()){
-        message(t('Wpisz numer telefonu lub e-mail.','Bitte Telefonnummer oder E-Mail angeben.','Please enter your phone number or email address.'),true);
-        f.tel.focus();
         return;
       }
       const email=$('a.email').textContent.trim();

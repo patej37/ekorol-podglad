@@ -9,8 +9,8 @@
   <meta name="description" content="Website of the EKO-ROL cooperative in Rogowo">
   <link rel="icon" type="image/png" href="../assets/0.png">
   <link rel="preload" as="font" type="font/woff" href="../fonts/barlow.woff" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=5">
-  <script defer src="../app.js?v=5"></script>
+  <link rel="stylesheet" href="../style.css?v=6">
+  <script defer src="../app.js?v=6"></script>
 </head>
 <body id="top">
   
@@ -102,7 +102,7 @@
       </div>
       <form class="letter" method="post" action="mailto:sekretariat@ekorol.com" enctype="text/plain">
         <h3>Contact us!</h3>
-        <label class="name-field">Full name*<input name="name" autocomplete="name" type="text" required></label><label class="email-field">Email*<input name="email" autocomplete="email" type="email" required></label><label class="tel-field">Telephone*<input name="tel" autocomplete="tel" type="tel" required placeholder="726-304-726"></label><label class="message-field">Message*<textarea name="message" rows="4" maxlength="1200" required></textarea></label>
+        <label class="name-field">Full name*<input name="name" autocomplete="name" type="text" required></label><label class="email-field">Email*<input name="email" autocomplete="email" type="email" required></label><label class="tel-field">Telephone*<input name="tel" autocomplete="tel" type="tel" required placeholder="726-304-726" pattern="(?=(?:\D*\d){7,15}\D*$)\s*(?:\+\s*)?(?:\d|\(\d+\))(?:[\s.\-]?(?:\d|\(\d+\)))*\s*" title="Enter a phone number with 7 to 15 digits, e.g. +48 726 304 726."></label><label class="message-field">Message*<textarea name="message" rows="4" maxlength="1200" required></textarea></label>
         <div class="letters"><button class="cta">Send<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6q0-2 2-2h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2ZM3 6l9 7 9-7"/></svg></button>
         <button type="button" class="copy"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10Q9 8 11 8H19Q21 8 21 10V20Q21 22 19 22H11Q9 22 9 20ZM15 5V4Q15 2 13 2H5Q3 2 3 4V14Q3 16 5 16H6"/></svg>Copy text</button></div>
         <div class="status" role="status" aria-live="polite"></div>

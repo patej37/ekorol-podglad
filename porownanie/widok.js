@@ -30,7 +30,7 @@ function load(root,version,ratio=0) {
   const image = $('img',area);
   const [key,name] = pages[page];
   const screen = small.matches ? 'tel' : device;
-  const src = 'widoki/'+key+'-'+screen+'-'+version+'.jpg';
+  const src = 'widoki/'+key+'-'+screen+'-'+version+'.jpg'+(version==='po' ? '?v=2' : '');
   area.classList.add('busy');
   area.setAttribute('aria-busy','true');
   image.alt = name+' – '+(version==='przed' ? 'obecna strona' : 'nowy projekt');
