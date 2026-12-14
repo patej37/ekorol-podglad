@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>EKO-ROL Rogowo | Przed i po</title>
+  <meta name="description" content="Porównaj obecną stronę EKO-ROL w Rogowie z propozycją nowego wyglądu na komputerze i telefonie.">
+  <meta property="og:title" content="EKO-ROL Rogowo | Przed i po">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://patej37.github.io/ekorol-podglad/porownanie/">
+  <meta property="og:image" content="https://patej37.github.io/ekorol-podglad/porownanie/przed-i-po.jpg">
+  <meta property="og:image:alt" content="Obecna strona EKO-ROL i propozycja nowego układu obok siebie">
+  <link rel="icon" href="../assets/0.png">
+  <link rel="stylesheet" href="widok.css">
+  <script src="widok.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="open" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="pc" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18.5h2"/></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="bar">
+      <div class="name"><img src="../assets/0.png" width="108" height="54" alt="EKO-ROL Rogowo"><h1>Przed i po</h1></div>
+      <div class="switch device" role="group" aria-label="Rodzaj ekranu">
+        <button data-device="pc" aria-pressed="true"><svg aria-hidden="true"><use href="#pc"/></svg>Komputer</button>
+        <button data-device="tel" aria-pressed="false"><svg aria-hidden="true"><use href="#phone"/></svg>Telefon</button>
+      </div>
+      <a href="../" target="_blank" rel="noopener" class="primary">Zobacz projekt <svg aria-hidden="true"><use href="#open"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="Porównywana podstrona">
+      <div id="pages"></div>
+      <div class="picker">
+        <button class="prev" aria-label="Poprzednia podstrona"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="choose">
+          <select aria-label="Wybierz podstronę"></select>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </div>
+        <button class="next" aria-label="Następna podstrona"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </nav>
+    <div class="mobile">
+      <div class="switch" role="group" aria-label="Wersja strony">
+        <button data-show="przed" aria-pressed="true">Przed</button><button data-show="po" aria-pressed="false">Po</button>
+      </div>
+      <a class="open-link" href="https://ekorol.com/" target="_blank" rel="noopener">Otwórz <svg aria-hidden="true"><use href="#open"/></svg></a>
+    </div>
+    <div class="windows">
+      <section data-version="przed" aria-labelledby="before">
+        <div class="caption">
+          <h2 id="before">Przed</h2><span>ekorol.com</span>
+          <a class="open-link" href="https://ekorol.com/" target="_blank" rel="noopener">Otwórz <svg aria-hidden="true"><use href="#open"/></svg></a>
+          <button class="expand" aria-label="Powiększ widok przed zmianami" title="Powiększ"><svg aria-hidden="true"><use href="#zoom"/></svg></button>
+        </div>
+        <div class="screen" tabindex="0" role="region" aria-label="Zrzut strony przed zmianami"><img alt=""></div>
+      </section>
+      <section data-version="po" aria-labelledby="after">
+        <div class="caption">
+          <h2 id="after">Po</h2><span>Nowy projekt</span>
+          <a class="open-link" href="../" target="_blank" rel="noopener">Otwórz <svg aria-hidden="true"><use href="#open"/></svg></a>
+          <button class="expand" aria-label="Powiększ widok projektu" title="Powiększ"><svg aria-hidden="true"><use href="#zoom"/></svg></button>
+        </div>
+        <div class="screen" tabindex="0" role="region" aria-label="Zrzut strony po zmianach"><img alt=""></div>
+      </section>
+    </div>
+    <noscript><a href="https://ekorol.com/">Otwórz ekorol.com</a> · <a href="../">Otwórz projekt</a></noscript>
+  </main>
+  <dialog aria-label="Powiększone zrzuty stron">
+    <div class="large">
+      <div class="caption">
+        <div class="switch" role="group" aria-label="Wersja strony">
+          <button data-show="przed" aria-pressed="true">Przed</button><button data-show="po" aria-pressed="false">Po</button>
+        </div>
+        <a class="open-link" href="../" target="_blank" rel="noopener">Otwórz <svg aria-hidden="true"><use href="#open"/></svg></a>
+        <button class="dismiss" aria-label="Zamknij" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m-14 0L5 19"/></svg></button>
+      </div>
+      <div class="screen" tabindex="0" role="region" aria-label="Powiększony zrzut strony"><img alt=""></div>
+    </div>
+  </dialog>
+</body>
+</html>

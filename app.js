@@ -62,7 +62,7 @@ function mountPage() {
   // Preserve the selected section of the catalogue across languages.
   function syncSections() {
     const section = location.hash.split('~').pop().replace(/^#/, '');
-    const active = ['oferta','firma','kontakt','kategorie'].includes(section) ||
+    const active = ['oferta','firma','kontakt','mapa','kategorie'].includes(section) ||
       all('.family').some(s=>s.id===section);
     for(const a of all('#languages a')){
       if(a.dataset.route) a.hash = a.dataset.route + (active?'~'+section:'');
@@ -105,6 +105,12 @@ function mountPage() {
   if (modal) {
     const area=$('.canvas');
     const picture=$('img',area);
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    listen(picture,'load',()=>{
+      if (modal.open && !reduced.matches && picture.animate) {
+        picture.animate([{opacity:.76},{opacity:1}],{duration:210,easing:'ease-out'});
+      }
+    });
     const minus=$('.minus'), plus=$('.plus'), fit=$('.fit');
     let group=[], index=0, step=0;
     const levels=[1,1.5,2,3,4,6];
