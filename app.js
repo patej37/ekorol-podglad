@@ -126,13 +126,17 @@ function mountPage() {
     function show(i) {
       index=(i+group.length)%group.length;
       const a=group[index];
-      const heading=$('strong',a).textContent, note=$('.caption span',a).textContent;
-      picture.src=$('img',a).src;
+      const source=$('img',a);
+      const heading=source.alt;
+      const note=all('.caption span',a).map(s=>s.textContent).join(', ');
+      area.classList.toggle('reading', a.dataset.photo==='52');
+      picture.src=source.src;
       picture.alt=heading+(note?', '+note:'');
       $('#picture-title').textContent=heading;
       $('.toolbar p').textContent=note;
       $('.position').textContent=(index+1)+' / '+group.length;
       zoom(0);
+      area.scrollTo(0,0);
     }
     for (const link of all('.item')) {
       link.onclick=e=>{
@@ -152,8 +156,8 @@ function mountPage() {
     plus.onclick=()=>zoom(step+1);
     fit.onclick=()=>zoom(0);
     swipe(area,d=>show(index+d),()=>step===0);
-    modal.onkeydown=e=>{
-      if(e.ctrlKey || e.metaKey || e.altKey) return;
+    listen(document,'keydown', e=>{
+      if(!modal.open || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key==='ArrowRight') show(index+1);
       else if (e.key==='ArrowLeft') show(index-1);
       else if (e.key==='+' || e.key==='=') zoom(step+1);
@@ -161,7 +165,7 @@ function mountPage() {
       else if (e.key==='0') zoom(0);
       else return;
       e.preventDefault();
-    };
+    });
   }
 
   const form=$('form');
